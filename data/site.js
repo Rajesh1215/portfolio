@@ -13,7 +13,7 @@ export const profile = {
   links: {
     github: "https://github.com/Rajesh1215",
     linkedin: "https://www.linkedin.com/in/rajaiguy/",
-    email: "", // TODO: the email you want public
+    email: "kammalurirajesh@gmail.com",
     resume: "", // TODO: "/assets/resume.pdf"
   },
   stats: [
