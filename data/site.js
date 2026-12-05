@@ -34,31 +34,37 @@ export const experience = [
     highlights: [
       {
         title: "Mini Asset Manager",
+        oneLine: "Product photos into marketplace-ready catalogue assets (~500 commits)",
         text: "Main contributor (~500 commits) to the internal tool that turns raw product photos into marketplace-ready catalogue assets: Next.js front end, Django back end, Gemini image pipelines.",
         metric: "", // TODO: e.g. "N SKUs processed / month"
       },
       {
         title: "Internal chat agents",
+        oneLine: "Tool-calling agents over company data, with an MCP layer",
         text: "Built chat agents the team uses for internal work: tool-calling over company data and APIs, with an MCP layer so agents can reach company systems safely.",
         metric: "", // TODO: users / tasks automated / hours saved
       },
       {
         title: "Listing extraction and scoring",
+        oneLine: "LLMs extract attributes and score marketplace listings",
         text: "LLM pipelines that read marketplace listings, extract structured attributes and score listing quality, so brands know what to fix first.",
         metric: "", // TODO
       },
       {
         title: "Video generation",
+        oneLine: "Product images into short marketing videos",
         text: "Generation and composition pipelines that turn product images into short marketing videos.",
         metric: "", // TODO
       },
       {
         title: "Evaluation pipeline",
+        oneLine: "Human-in-the-loop rating of generated images before release",
         text: "Human-in-the-loop evaluation platform (front end + Strapi back end) to rate generated images and compare models and prompts before release.",
         metric: "", // TODO
       },
       {
-        title: "Diffusion and virtual try-on training",
+        title: "Diffusion and try-on training",
+        oneLine: "LoRA fine-tuning for garment and virtual try-on generation",
         text: "Trained and fine-tuned diffusion models (LoRA, custom masking) for garment and try-on generation.",
         metric: "", // TODO
       },
@@ -110,6 +116,7 @@ export const projects = [
   },
   {
     slug: "diffusion",
+    shortTitle: "Diffusion: UNet vs DiT",
     title: "Diffusion models from scratch: UNet vs DiT",
     status: "",
     oneLiner: "I wrote a text-conditioned latent diffusion model in PyTorch and trained two backbones on it: a UNet and a 50M-parameter diffusion transformer.",
@@ -229,6 +236,7 @@ export const projects = [
   },
   {
     slug: "video-studio",
+    shortTitle: "Short-video studio",
     title: "Automated short-video studio",
     status: "4 brands",
     oneLiner: "From a script to a scheduled post: two generations of AI video pipelines and a publisher that posts on its own.",
