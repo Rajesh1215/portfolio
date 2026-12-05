@@ -64,24 +64,24 @@ function LineIcon({ name }) {
 
 const services = [
   {
-    icon: "pipeline",
-    title: "GenAI pipelines",
-    text: "Image and video generation pipelines that turn product photos into catalogue assets and marketing videos.",
+    icon: "diffusion",
+    title: "Model training",
+    text: "LLMs, diffusion, vision and audio models: fine-tuning or training from scratch, with evals to prove it worked.",
   },
   {
     icon: "agent",
-    title: "AI agents",
-    text: "Tool-calling agents with an MCP layer, and a news agent that picks what my channels should cover.",
+    title: "Agents and automation",
+    text: "Tool-calling agents, MCP layers and automation workflows that run real business processes.",
   },
   {
-    icon: "diffusion",
-    title: "Diffusion models",
-    text: "Trained a UNet and a 50M-parameter DiT from scratch; LoRA fine-tuning for garment and try-on images.",
+    icon: "pipeline",
+    title: "Deploy and maintain",
+    text: "Production GenAI pipelines on AWS, GCP and Azure, monitored and kept running after launch.",
   },
   {
     icon: "code",
-    title: "Full-stack AI products",
-    text: "The apps around the models: Next.js, Django and NestJS, deployed on AWS and GCP.",
+    title: "Full-stack products",
+    text: "Front end, back end and data: Next.js, NestJS, Django, PostgreSQL, Redis.",
   },
 ];
 
@@ -112,7 +112,8 @@ function Hero() {
           <span className="italic text-accent">I ship AI products.</span>
         </h1>
         <p className="mt-6 max-w-lg text-lg leading-relaxed text-muted">
-          {profile.role.replace("ML Engineer: ", "ML engineer working on ")}. {profile.tagline.replace("I build AI products end to end: ", "End to end: ")}
+          ML engineer who trains models of any kind (LLMs, diffusion, vision, audio), turns them into agents and
+          automation workflows, deploys them on AWS, GCP and Azure, and builds the full-stack apps around them.
         </p>
         <div className="mt-8 flex flex-wrap gap-3">
           <a href="#work" className="rounded-md bg-text px-5 py-3 text-sm font-semibold text-bg transition hover:opacity-85">
@@ -129,18 +130,27 @@ function Hero() {
         </div>
         <div className="mt-8 flex items-center gap-4">
           <span className="text-xs font-semibold uppercase tracking-[0.12em] text-muted">Let's connect</span>
-          {["GitHub", "LinkedIn"].map((n) => (
+          <a
+            href={links.github}
+            target="_blank"
+            rel="noreferrer"
+            aria-label="GitHub"
+            className="grid h-9 w-9 place-items-center rounded-full border border-border text-muted transition hover:border-accent hover:text-accent"
+          >
+            <BrandIcon name="GitHub" />
+          </a>
+          {ready(links.email) && (
             <a
-              key={n}
-              href={links[n.toLowerCase()]}
-              target="_blank"
-              rel="noreferrer"
-              aria-label={n}
+              href={`mailto:${links.email}`}
+              aria-label="Email"
               className="grid h-9 w-9 place-items-center rounded-full border border-border text-muted transition hover:border-accent hover:text-accent"
             >
-              <BrandIcon name={n} />
+              <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <rect x="3" y="5" width="18" height="14" rx="2" />
+                <path d="M3 7l9 6 9-6" />
+              </svg>
             </a>
-          ))}
+          )}
         </div>
       </div>
 
@@ -177,6 +187,24 @@ function Hero() {
           </p>
         </div>
       </div>
+    </section>
+  );
+}
+
+// Strip of places I've worked, right under the hero
+function Companies() {
+  return (
+    <section className="flex flex-wrap items-center gap-x-10 gap-y-4 border-b border-border py-8">
+      <p className="label">Where I've worked</p>
+      {experience.map((job) => (
+        <div key={job.company} className="flex items-center gap-3">
+          <span className="grid h-10 w-10 place-items-center rounded-lg bg-text text-lg font-semibold text-bg">{job.company[0]}</span>
+          <div>
+            <p className="font-semibold leading-tight">{job.company}</p>
+            <p className="text-sm text-muted">{job.role} · {job.companyNote}</p>
+          </div>
+        </div>
+      ))}
     </section>
   );
 }
@@ -408,11 +436,12 @@ export default function Home() {
   return (
     <>
       <Hero />
-      <About />
+      <Companies />
       <Services />
       <Experience />
       <Work />
       <Skills />
+      <About />
       <Contact />
     </>
   );

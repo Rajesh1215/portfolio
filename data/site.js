@@ -69,7 +69,7 @@ export const experience = [
         metric: "", // TODO
       },
     ],
-    stack: ["Python", "PyTorch", "Diffusers", "Gemini", "NestJS", "Next.js", "Django", "PostgreSQL", "AWS", "Docker"],
+    stack: ["Python", "PyTorch", "LLM fine-tuning", "Diffusers", "Gemini", "NestJS", "Next.js", "Django", "PostgreSQL", "AWS", "Docker"],
   },
 ];
 
@@ -354,7 +354,7 @@ export const skills = [
   },
   {
     group: "Deep learning",
-    items: ["PyTorch", "Diffusers", "Stable Diffusion", "LoRA fine-tuning", "Computer vision", "Segmentation"],
+    items: ["PyTorch", "LLM fine-tuning", "Diffusers", "Stable Diffusion", "LoRA fine-tuning", "Computer vision", "Audio models", "Segmentation"],
   },
   {
     group: "Models and APIs",
@@ -362,7 +362,7 @@ export const skills = [
   },
   {
     group: "Engineering",
-    items: ["Python", "TypeScript", "FastAPI", "Django", "NestJS", "Next.js", "PostgreSQL", "Docker", "AWS", "GCP", "GitHub Actions"],
+    items: ["Python", "TypeScript", "FastAPI", "Django", "NestJS", "Next.js", "PostgreSQL", "Docker", "Redis", "AWS", "GCP", "Azure", "GitHub Actions"],
   },
 ];
 

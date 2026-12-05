@@ -3,11 +3,11 @@ import ThemeToggle from "./ThemeToggle";
 import { profile } from "@/data/site";
 
 const items = [
-  { href: "/#about", label: "About" },
   { href: "/#services", label: "What I do" },
   { href: "/#experience", label: "Experience" },
   { href: "/#work", label: "Projects" },
   { href: "/#skills", label: "Skills" },
+  { href: "/#about", label: "About" },
 ];
 
 export default function Nav() {
