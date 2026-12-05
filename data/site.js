@@ -353,7 +353,7 @@ export const skills = [
     items: ["Agent loops and tool use", "MCP", "LangGraph", "RAG", "Prompt engineering", "Evals", "Human-in-the-loop"],
   },
   {
-    group: "ML and deep learning",
+    group: "Deep learning",
     items: ["PyTorch", "Diffusers", "Stable Diffusion", "LoRA fine-tuning", "Computer vision", "Segmentation"],
   },
   {

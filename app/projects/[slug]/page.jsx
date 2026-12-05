@@ -22,14 +22,14 @@ export default async function ProjectPage({ params }) {
   if (!p) notFound();
 
   return (
-    <article className="mx-auto max-w-3xl py-14">
-      <Link href="/#projects" className="text-sm text-muted hover:text-text">
+    <article className="mx-auto max-w-4xl py-12">
+      <Link href="/#projects" className="font-mono text-xs text-muted hover:text-accent">
         ← All projects
       </Link>
       <div className="mt-6 flex flex-wrap items-center gap-3">
-        <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">{p.title}</h1>
+        <h1 className="text-3xl font-bold tracking-tight sm:text-5xl">{p.title}</h1>
         {p.status && (
-          <span className="rounded-full bg-accent-soft px-2.5 py-0.5 text-xs font-medium text-accent">{p.status}</span>
+          <span className="chip font-mono text-accent">{p.status}</span>
         )}
       </div>
       <p className="mt-3 text-lg text-muted">{p.oneLiner}</p>
@@ -44,7 +44,7 @@ export default async function ProjectPage({ params }) {
               href={l.href}
               target="_blank"
               rel="noreferrer"
-              className="rounded-lg border border-border px-4 py-2 text-sm font-medium hover:bg-surface"
+              className="rounded-full border border-border px-4 py-1.5 text-sm font-medium transition hover:border-accent hover:text-accent"
             >
               {l.label} ↗
             </a>
@@ -55,8 +55,8 @@ export default async function ProjectPage({ params }) {
       {p.stats?.length > 0 && (
         <dl className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-4">
           {p.stats.map((s) => (
-            <div key={s.label} className="rounded-xl border border-border bg-surface p-4">
-              <dt className="text-2xl font-bold">{s.value}</dt>
+            <div key={s.label} className="card p-4">
+              <dt className="grad-text text-2xl font-bold">{s.value}</dt>
               <dd className="mt-1 text-xs text-muted">{s.label}</dd>
             </div>
           ))}
@@ -73,7 +73,7 @@ export default async function ProjectPage({ params }) {
 
       {p.sections.map((s) => (
         <section key={s.heading} className="mt-12">
-          <h2 className="text-xl font-semibold">{s.heading}</h2>
+          <h2 className="text-2xl font-semibold tracking-tight">{s.heading}</h2>
           {s.text && <p className="mt-3 text-muted">{s.text}</p>}
           {s.list && (
             <ul className="mt-3 list-disc space-y-2 pl-5 text-muted">
