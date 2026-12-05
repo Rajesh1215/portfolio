@@ -148,10 +148,17 @@ export const projects = [
         mediaLabel: "DiT sampling: 300 denoising steps",
       },
       {
+        heading: "Training loss",
+        text: "Noise-prediction loss for both runs, pulled from Weights & Biases. The x-axis is images seen rather than epochs, because the two runs used different batch sizes (128 for the UNet, 96 for the DiT).",
+        chart: "diffusion-loss",
+        chartCaption: "Mean training loss per 5,000 images. UNet: 2,952 steps (about 378k images). DiT: 5,500 steps over 500 epochs (about 528k images).",
+      },
+      {
         heading: "What I found",
         list: [
           "Both models learn the task: the colour and shape asked for usually show up on a clean background",
-          "The UNet gave sharper edges and truer colours, even after far fewer epochs (67 vs 500)",
+          "The UNet gave sharper edges and truer colours, on less training (about 378k images seen vs 528k)",
+          "The two loss curves track each other closely. Where the UNet stopped (378k images), the DiT's loss was slightly lower (0.024 vs 0.028), yet its samples look worse: training loss alone did not predict image quality here",
           "The DiT's typical errors: colour shifts (blue comes out teal or navy) and soft, blobby edges on many-sided shapes",
           "Likely reason: at this small scale, convolutions give the UNet a built-in bias toward local edges and shapes, which a transformer has to learn from data",
           "This is a visual judgement, not a controlled comparison: the runs differ in training length, and I did not compute FID",
@@ -160,7 +167,7 @@ export const projects = [
       {
         heading: "Next",
         list: [
-          "Train both for the same number of epochs with matched parameter counts",
+          "Train both for the same number of steps with matched parameter counts",
           "Score them with FID plus a small colour/shape classifier on generated samples",
           "Add classifier-free guidance to tighten colour accuracy",
         ],

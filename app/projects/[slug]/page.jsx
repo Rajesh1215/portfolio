@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import Media, { Gallery } from "@/components/Media";
+import LossChart from "@/components/LossChart";
+import { lossSeries } from "@/data/diffusion-loss";
 import { Tags } from "@/components/Section";
 import { projects, profile } from "@/data/site";
 
@@ -90,6 +92,7 @@ export default async function ProjectPage({ params }) {
             />
           )}
           {s.media && s.mediaLabel && <p className="mt-2 text-sm text-muted">{s.mediaLabel}</p>}
+          {s.chart === "diffusion-loss" && <LossChart series={lossSeries} caption={s.chartCaption} />}
           {s.gallery && <Gallery items={s.gallery} vertical={s.vertical !== false} className="mt-5" />}
         </section>
       ))}
