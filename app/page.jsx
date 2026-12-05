@@ -149,11 +149,19 @@ function Hero() {
         <div className="absolute inset-[6%] rounded-full bg-accent-soft" />
         <div className="absolute inset-[6%] rounded-full border border-accent/30" style={{ transform: "translate(14px, 10px)" }} />
         {ready(profile.photo) ? (
-          <img
-            src={asset(profile.photo)}
-            alt={profile.name}
-            className="absolute inset-[6%] h-[88%] w-[88%] rounded-full object-cover"
-          />
+          // Cut-out portrait: the bottom follows the circle, the head rises above it
+          <div
+            className="absolute bottom-[6%] left-[6%] right-[6%] top-[-8%] overflow-hidden"
+            style={{ borderRadius: "0 0 50% 50% / 0 0 43.1% 43.1%" }}
+          >
+            <img
+              src={asset(profile.photo)}
+              alt={profile.name}
+              width={900}
+              height={900}
+              className="absolute bottom-0 left-1/2 w-[112%] max-w-none -translate-x-1/2"
+            />
+          </div>
         ) : (
           <div aria-hidden="true" className="absolute inset-[6%] grid place-items-center rounded-full">
             <span className="display text-[10rem] text-accent">{initials}</span>
@@ -163,7 +171,7 @@ function Hero() {
           <p className="display text-3xl">{years.value.replace(" yrs", "+")}</p>
           <p className="mt-1 text-xs text-muted">Years shipping AI</p>
         </div>
-        <div className="absolute right-0 top-[16%] rounded-xl border border-border bg-surface px-4 py-3 shadow-[var(--shadow)]">
+        <div className="absolute -right-[4%] top-[18%] rounded-xl border border-border bg-surface px-4 py-3 shadow-[var(--shadow)]">
           <p className="flex items-center gap-2 text-xs font-medium">
             <span className="live-dot" /> Open to remote roles
           </p>

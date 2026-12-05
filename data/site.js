@@ -9,7 +9,7 @@ export const profile = {
   tagline:
     "I build AI products end to end: from training diffusion models to agent systems that ship to real users.",
   location: "India · open to remote",
-  photo: "", // TODO: "/assets/photo.jpg"
+  photo: "/assets/photo.webp", // background removed, 900px
   links: {
     github: "https://github.com/Rajesh1215",
     linkedin: "https://www.linkedin.com/in/rajaiguy/",
