@@ -3,41 +3,41 @@
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
 :root {
-  --bg: #fafafa;
-  --surface: #ffffff;
-  --text: #0a0a0f;
-  --muted: #52525b;
-  --border: #e4e4e7;
-  --accent: #4f46e5;
-  --accent-2: #0891b2;
-  --accent-soft: #eef2ff;
-  --dot: rgba(10, 10, 15, 0.07);
-  --glow-1: rgba(99, 102, 241, 0.14);
-  --glow-2: rgba(6, 182, 212, 0.1);
-  --grad: linear-gradient(110deg, #4f46e5 0%, #7c3aed 45%, #0891b2 100%);
-  --shadow: 0 1px 2px rgba(10, 10, 15, 0.04), 0 8px 24px -12px rgba(10, 10, 15, 0.12);
+  --bg: #f8f5ef;
+  --surface: #fffdf9;
+  --text: #1d1b18;
+  --muted: #6b655c;
+  --border: #e8e1d5;
+  --accent: #8a6a35;
+  --accent-2: #b08a4a;
+  --accent-soft: #f1e8d8;
+  --dot: rgba(29, 27, 24, 0.06);
+  --glow-1: rgba(176, 138, 74, 0.16);
+  --glow-2: rgba(176, 138, 74, 0.08);
+  --grad: linear-gradient(110deg, #8a6a35, #b08a4a);
+  --shadow: 0 1px 2px rgba(29, 27, 24, 0.04), 0 12px 32px -18px rgba(29, 27, 24, 0.18);
   --series-1: #257de0;
   --series-2: #f47230;
-  --grid: #efeff1;
+  --grid: #efe9de;
 }
 
 [data-theme="dark"] {
-  --bg: #08080b;
-  --surface: #0f0f14;
-  --text: #f4f4f5;
-  --muted: #a1a1aa;
-  --border: #1e1e26;
-  --accent: #8b9cff;
-  --accent-2: #22d3ee;
-  --accent-soft: #15172b;
-  --dot: rgba(255, 255, 255, 0.06);
-  --glow-1: rgba(99, 102, 241, 0.22);
-  --glow-2: rgba(34, 211, 238, 0.1);
-  --grad: linear-gradient(110deg, #a5b4fc 0%, #c4b5fd 45%, #67e8f9 100%);
-  --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 12px 32px -16px rgba(0, 0, 0, 0.7);
+  --bg: #14120f;
+  --surface: #1c1a16;
+  --text: #f3efe7;
+  --muted: #a8a196;
+  --border: #2e2a23;
+  --accent: #d4b27a;
+  --accent-2: #e2c48f;
+  --accent-soft: #2a2419;
+  --dot: rgba(255, 255, 255, 0.05);
+  --glow-1: rgba(212, 178, 122, 0.12);
+  --glow-2: rgba(212, 178, 122, 0.06);
+  --grad: linear-gradient(110deg, #d4b27a, #f0d9ae);
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 14px 36px -18px rgba(0, 0, 0, 0.7);
   --series-1: #338ced;
   --series-2: #e76624;
-  --grid: #1c1a22;
+  --grid: #24211c;
 }
 
 @theme inline {
@@ -51,6 +51,7 @@
   --color-accent-soft: var(--accent-soft);
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
   --font-mono: var(--font-mono-jb), ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-serif: var(--font-serif-is), ui-serif, Georgia, serif;
 }
 
 html {
@@ -62,20 +63,6 @@ body {
   color: var(--text);
   -webkit-font-smoothing: antialiased;
   font-feature-settings: "cv11", "ss01";
-}
-
-/* Dotted grid + two soft glows behind everything */
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background:
-    radial-gradient(900px 420px at 12% -8%, var(--glow-1), transparent 70%),
-    radial-gradient(700px 380px at 92% 4%, var(--glow-2), transparent 70%),
-    radial-gradient(circle, var(--dot) 1px, transparent 1.2px) 0 0 / 22px 22px;
-  mask-image: linear-gradient(to bottom, #000 0%, #000 55%, transparent 100%);
 }
 
 ::selection {
@@ -110,17 +97,21 @@ body::before {
   box-shadow: 0 18px 40px -20px var(--glow-1);
 }
 
-/* Mono section label, e.g. "// experience" */
+/* Small uppercase section label, e.g. "ABOUT ME" */
 .label {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.06em;
-  text-transform: lowercase;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
   color: var(--accent);
 }
-.label::before {
-  content: "// ";
-  opacity: 0.55;
+
+/* Serif display headings */
+.display {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  line-height: 1.02;
 }
 
 .chip {
@@ -178,7 +169,44 @@ body::before {
   animation: ping-soft 1.8s ease-out infinite;
 }
 
+/* Editorial serif accent words */
+.serif {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+/* Huge outlined background word */
+.outline-word {
+  color: transparent;
+  -webkit-text-stroke: 1px var(--border);
+  user-select: none;
+  pointer-events: none;
+}
+
+/* Endless skills strip */
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 45s linear infinite;
+}
+.marquee-wrap:hover .marquee {
+  animation-play-state: paused;
+}
+.marquee-wrap {
+  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .marquee {
+    animation: none;
+  }
   .rise,
   .live-dot::after {
     animation: none;

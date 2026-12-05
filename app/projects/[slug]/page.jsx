@@ -23,11 +23,11 @@ export default async function ProjectPage({ params }) {
 
   return (
     <article className="mx-auto max-w-4xl py-12">
-      <Link href="/#projects" className="font-mono text-xs text-muted hover:text-accent">
+      <Link href="/#work" className="text-xs font-semibold uppercase tracking-[0.18em] text-accent hover:opacity-80">
         ← All projects
       </Link>
       <div className="mt-6 flex flex-wrap items-center gap-3">
-        <h1 className="text-3xl font-bold tracking-tight sm:text-5xl">{p.title}</h1>
+        <h1 className="display text-4xl sm:text-6xl">{p.title}</h1>
         {p.status && (
           <span className="chip font-mono text-accent">{p.status}</span>
         )}
@@ -56,7 +56,7 @@ export default async function ProjectPage({ params }) {
         <dl className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-4">
           {p.stats.map((s) => (
             <div key={s.label} className="card p-4">
-              <dt className="grad-text text-2xl font-bold">{s.value}</dt>
+              <dt className="display text-3xl">{s.value}</dt>
               <dd className="mt-1 text-xs text-muted">{s.label}</dd>
             </div>
           ))}
@@ -73,7 +73,7 @@ export default async function ProjectPage({ params }) {
 
       {p.sections.map((s) => (
         <section key={s.heading} className="mt-12">
-          <h2 className="text-2xl font-semibold tracking-tight">{s.heading}</h2>
+          <h2 className="display text-3xl">{s.heading}</h2>
           {s.text && <p className="mt-3 text-muted">{s.text}</p>}
           {s.list && (
             <ul className="mt-3 list-disc space-y-2 pl-5 text-muted">
