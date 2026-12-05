@@ -90,7 +90,7 @@ function Head({ label, children, center = false, action }) {
     <div className={`mb-10 flex flex-wrap items-end gap-4 ${center ? "justify-center text-center" : "justify-between"}`}>
       <div>
         <p className="label">{label}</p>
-        <h2 className="display mt-3 text-4xl sm:text-5xl">{children}</h2>
+        <h2 className="display mt-3 text-3xl sm:text-4xl">{children}</h2>
       </div>
       {action}
     </div>
@@ -104,7 +104,7 @@ function Hero() {
     <section className="grid items-center gap-10 border-b border-border py-14 lg:grid-cols-[1.1fr_1fr] lg:py-16">
       <div className="rise">
         <p className="label">Hello, I'm {firstName}</p>
-        <h1 className="display mt-5 text-5xl sm:text-6xl xl:text-7xl">
+        <h1 className="display mt-5 text-4xl sm:text-5xl xl:text-6xl">
           I train models.
           <br />
           I build agents.
@@ -128,7 +128,7 @@ function Hero() {
           </a>
         </div>
         <div className="mt-8 flex items-center gap-4">
-          <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-muted">Let's connect</span>
+          <span className="text-xs font-semibold uppercase tracking-[0.12em] text-muted">Let's connect</span>
           {["GitHub", "LinkedIn"].map((n) => (
             <a
               key={n}
@@ -169,7 +169,7 @@ function Hero() {
         )}
         <div className="absolute bottom-[14%] left-0 rounded-xl border border-border bg-surface px-5 py-4 shadow-[var(--shadow)]">
           <p className="display text-3xl">{years.value.replace(" yrs", "+")}</p>
-          <p className="mt-1 text-xs text-muted">Years shipping AI</p>
+          <p className="mt-1 text-sm text-muted">Years shipping AI</p>
         </div>
         <div className="absolute -right-[4%] top-[18%] rounded-xl border border-border bg-surface px-4 py-3 shadow-[var(--shadow)]">
           <p className="flex items-center gap-2 text-xs font-medium">
@@ -193,7 +193,7 @@ function About() {
       <div className="grid gap-12 lg:grid-cols-[1fr_1.4fr]">
         <div>
           <p className="label">About me</p>
-          <h2 className="display mt-3 text-4xl sm:text-5xl">
+          <h2 className="display mt-3 text-3xl sm:text-4xl">
             Building AI that people <span className="italic text-accent">actually use.</span>
           </h2>
         </div>
@@ -211,7 +211,7 @@ function About() {
             {stats.map((s) => (
               <div key={s.label} className="bg-surface p-5">
                 <dt className="display text-3xl">{s.value}</dt>
-                <dd className="mt-1 text-xs leading-snug text-muted">{s.label}</dd>
+                <dd className="mt-1 text-sm leading-snug text-muted">{s.label}</dd>
               </div>
             ))}
           </dl>
@@ -234,7 +234,7 @@ function Services() {
               <LineIcon name={s.icon} />
             </span>
             <h3 className="mt-5 text-lg font-semibold">{s.title}</h3>
-            <p className="mt-2 text-sm leading-relaxed text-muted">{s.text}</p>
+            <p className="mt-2 text-[15px] leading-relaxed text-muted">{s.text}</p>
           </div>
         ))}
       </div>
@@ -252,19 +252,19 @@ function Experience() {
             <span className="grid h-12 w-12 place-items-center rounded-lg bg-text font-serif text-2xl text-bg">
               {job.company[0]}
             </span>
-            <h3 className="display mt-5 text-3xl">{job.company}</h3>
-            <p className="text-sm text-muted">{job.companyNote}</p>
+            <h3 className="display mt-5 text-2xl">{job.company}</h3>
+            <p className="text-[15px] text-muted">{job.companyNote}</p>
             <p className="mt-4 font-semibold">{job.role}</p>
             <p className="text-sm text-accent">{ready(job.period) || "Present"}</p>
-            <p className="mt-4 text-sm leading-relaxed text-muted">{job.summary}</p>
+            <p className="mt-4 text-[15px] leading-relaxed text-muted">{job.summary}</p>
           </div>
           <ol className="grid content-start gap-x-10 sm:grid-cols-2">
             {job.highlights.map((h, i) => (
               <li key={h.title} className="flex gap-4 border-b border-border py-5">
-                <span className="display w-8 shrink-0 text-2xl text-accent">{String(i + 1).padStart(2, "0")}</span>
+                <span className="display w-8 shrink-0 text-xl text-accent">{String(i + 1).padStart(2, "0")}</span>
                 <div>
                   <h4 className="font-semibold">{h.title}</h4>
-                  <p className="mt-1 text-sm leading-relaxed text-muted">{h.text}</p>
+                  <p className="mt-1 text-[15px] leading-relaxed text-muted">{h.text}</p>
                   {ready(h.metric) && <p className="mt-1 text-sm font-medium text-accent">{h.metric}</p>}
                 </div>
               </li>
@@ -301,8 +301,8 @@ function Work() {
                 <h3 className="font-semibold leading-snug">{p.shortTitle || p.title}</h3>
                 <span className="text-muted transition group-hover:translate-x-0.5 group-hover:text-accent">↗</span>
               </div>
-              <p className="mt-1 text-xs text-accent">{p.tags.slice(0, 2).join(" · ")}</p>
-              <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-muted">{p.oneLiner}</p>
+              <p className="mt-1 text-sm text-accent">{p.tags.slice(0, 2).join(" · ")}</p>
+              <p className="mt-3 line-clamp-3 text-[15px] leading-relaxed text-muted">{p.oneLiner}</p>
             </div>
           </Link>
         ))}
@@ -351,7 +351,7 @@ function Skills() {
             <h3 className="text-sm font-semibold">{s.group}</h3>
             <ul className="mt-4 flex flex-wrap gap-2">
               {s.items.map((t) => (
-                <li key={t} className="rounded-md bg-accent-soft px-2.5 py-1 text-xs text-text">
+                <li key={t} className="rounded-md bg-accent-soft px-2.5 py-1 text-sm text-text">
                   {t}
                 </li>
               ))}
@@ -371,7 +371,7 @@ function Contact() {
       <div className="grid items-center gap-8 rounded-2xl border border-border bg-accent-soft p-8 sm:p-12 lg:grid-cols-[1.3fr_1fr]">
         <div>
           <p className="label">Get in touch</p>
-          <h2 className="display mt-3 text-4xl sm:text-5xl">
+          <h2 className="display mt-3 text-3xl sm:text-4xl">
             Have a role or project in mind? <span className="italic text-accent">I'd love to hear about it.</span>
           </h2>
         </div>
