@@ -110,27 +110,60 @@ export const projects = [
   },
   {
     slug: "diffusion",
-    title: "Diffusion model and synthetic image generation",
+    title: "Diffusion models from scratch: UNet vs DiT",
     status: "",
-    oneLiner: "Fine-tuned Stable Diffusion with LoRA, plus a custom masking model.", // TODO: add the polygon-style model details
-    tags: ["PyTorch", "Diffusers", "LoRA", "Computer vision"],
-    links: [],
-    cover: "", // TODO: image grid
+    oneLiner: "I wrote a text-conditioned latent diffusion model in PyTorch and trained two backbones on it: a UNet and a 50M-parameter diffusion transformer.",
+    tags: ["PyTorch", "Diffusion", "DDPM", "Transformers", "Weights & Biases"],
+    links: [{ label: "W&B report", href: "https://forge.coreweave.com/wandb/kammalurirajesh1215/dit-polygons-latent/reports/Polygon-diffusion-from-scratch-UNet-vs-DiT--VmlldzoxODQxMDYyOA?accessToken=2ndcw202tbjdb4378n7qjvchih8ocrjqvngvzb0q52be4mj4i401zwbx299efmnb" }],
+    cover: "/assets/polygon-cover.jpg",
+    video: "/assets/polygon-unet-training.mp4",
+    videoLabel: "The UNet learning during training: one sample per logged step",
+    stats: [
+      { value: "66", label: "prompts (6 colours × 11 shapes)" },
+      { value: "50M", label: "DiT parameters" },
+      { value: "1,000", label: "DDPM timesteps" },
+      { value: "1 T4", label: "GPU (Colab)" },
+    ],
     sections: [
+      {
+        heading: "The task",
+        text: "Draw a 128×128 coloured polygon from a two-word prompt such as “orange hexagon”. The task is small on purpose: it is easy to see whether the model got the colour and the shape right, so I could focus on the diffusion code itself instead of on data.",
+      },
       {
         heading: "What I built",
         list: [
-          "Fine-tuned Stable Diffusion with custom LoRA weights on synthetic object datasets",
-          "Automated data-synthesis pipeline for conditioned images with consistent attributes",
-          "Custom segmentation and masking network for background replacement, tested on occlusions and edge artifacts",
-          "Lower inference latency by tuning sampling schedules and precision",
+          "The full DDPM training and sampling loop in PyTorch: 1,000 timesteps, linear beta schedule, the model predicts the noise (MSE loss)",
+          "Training happens in the 16×16×4 latent space of a pretrained VAE, which makes it cheap enough for one Colab T4",
+          "Conditioning: colour and shape are separate learned embeddings, combined with the timestep embedding",
+          "Backbone 1: a convolutional UNet (encoder-decoder with skip connections)",
+          "Backbone 2: a diffusion transformer (DiT): 18 blocks, width 384, 2×2 patches (64 tokens), adaLN conditioning, 50M parameters",
+          "Synthetic 128×128 training images for all 66 colour-shape pairs; every run tracked in Weights & Biases",
         ],
       },
       {
-        heading: "Results",
-        text: "TODO: dataset size, training setup, before/after grid and how you evaluated it.",
-        media: "",
-        mediaLabel: "before / after image grid",
+        heading: "The DiT, denoising from pure noise",
+        text: "Twelve prompts sampled side by side, from noise to the final image.",
+        media: "/assets/polygon-dit-denoising.mp4",
+        poster: "/assets/polygon-dit-final-grid.png",
+        mediaLabel: "DiT sampling: 300 denoising steps",
+      },
+      {
+        heading: "What I found",
+        list: [
+          "Both models learn the task: the colour and shape asked for usually show up on a clean background",
+          "The UNet gave sharper edges and truer colours, even after far fewer epochs (67 vs 500)",
+          "The DiT's typical errors: colour shifts (blue comes out teal or navy) and soft, blobby edges on many-sided shapes",
+          "Likely reason: at this small scale, convolutions give the UNet a built-in bias toward local edges and shapes, which a transformer has to learn from data",
+          "This is a visual judgement, not a controlled comparison: the runs differ in training length, and I did not compute FID",
+        ],
+      },
+      {
+        heading: "Next",
+        list: [
+          "Train both for the same number of epochs with matched parameter counts",
+          "Score them with FID plus a small colour/shape classifier on generated samples",
+          "Add classifier-free guidance to tighten colour accuracy",
+        ],
       },
     ],
   },
