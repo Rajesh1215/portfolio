@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import Media from "@/components/Media";
+import Media, { Gallery } from "@/components/Media";
 import { Tags } from "@/components/Section";
 import { projects, profile } from "@/data/site";
 
@@ -50,7 +50,24 @@ export default async function ProjectPage({ params }) {
         </div>
       )}
 
-      <Media src={p.cover} label={`${p.title} preview`} className="mt-10" />
+      {p.stats?.length > 0 && (
+        <dl className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-4">
+          {p.stats.map((s) => (
+            <div key={s.label} className="rounded-xl border border-border bg-surface p-4">
+              <dt className="text-2xl font-bold">{s.value}</dt>
+              <dd className="mt-1 text-xs text-muted">{s.label}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
+
+      <Media
+        src={p.video || p.cover}
+        poster={p.video ? p.cover : undefined}
+        label={p.videoLabel || `${p.title} preview`}
+        className="mt-10"
+      />
+      {p.videoLabel && p.video && <p className="mt-2 text-sm text-muted">{p.videoLabel}</p>}
 
       {p.sections.map((s) => (
         <section key={s.heading} className="mt-12">
@@ -63,7 +80,17 @@ export default async function ProjectPage({ params }) {
               ))}
             </ul>
           )}
-          {"media" in s && <Media src={s.media} label={s.mediaLabel} className="mt-5" />}
+          {"media" in s && (
+            <Media
+              src={s.media}
+              poster={s.poster}
+              label={s.mediaLabel}
+              vertical={s.vertical}
+              className={`mt-5 ${s.vertical ? "max-w-[300px]" : ""}`}
+            />
+          )}
+          {s.media && s.mediaLabel && <p className="mt-2 text-sm text-muted">{s.mediaLabel}</p>}
+          {s.gallery && <Gallery items={s.gallery} vertical={s.vertical !== false} className="mt-5" />}
         </section>
       ))}
     </article>
