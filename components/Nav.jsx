@@ -3,9 +3,9 @@ import ThemeToggle from "./ThemeToggle";
 import { profile } from "@/data/site";
 
 const items = [
-  { href: "/#services", label: "What I do" },
   { href: "/#experience", label: "Experience" },
   { href: "/#work", label: "Projects" },
+  { href: "/#services", label: "What I do" },
   { href: "/#skills", label: "Skills" },
   { href: "/#about", label: "About" },
 ];
@@ -17,7 +17,7 @@ export default function Nav() {
     .join("");
   return (
     <header className="sticky top-0 z-30 border-b border-border bg-bg/85 backdrop-blur-xl">
-      <nav className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6 lg:px-8">
+      <nav className="mx-auto flex max-w-[1800px] items-center justify-between gap-4 px-4 py-3.5 sm:px-6 lg:px-8">
         <Link href="/" className="flex items-center gap-2.5">
           <span className="font-serif text-2xl leading-none text-accent">{initials}</span>
           <span className="text-xs font-semibold uppercase tracking-[0.2em]">{profile.name}</span>

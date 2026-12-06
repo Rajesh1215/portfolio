@@ -193,6 +193,12 @@ body {
   width: max-content;
   animation: marquee 45s linear infinite;
 }
+.vox-marquee {
+  animation-duration: 50s;
+}
+.marquee.reverse {
+  animation-direction: reverse;
+}
 .marquee-wrap:hover .marquee {
   animation-play-state: paused;
 }

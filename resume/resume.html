@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<!-- ATS-friendly resume source. One column, real text, standard headings, no tables or icons.
+     Rebuild the PDF with: resume/build.sh -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rajesh Kammaluri - ML Engineer - Resume</title>
+<style>
+  @page { size: A4; margin: 7mm 12mm; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: Arial, Helvetica, sans-serif; font-size: 9.4pt; line-height: 1.23; color: #111; }
+  h1 { font-size: 20pt; letter-spacing: 0.2px; }
+  .title { font-size: 11pt; font-weight: bold; margin-top: 2px; }
+  .contact { margin-top: 4px; font-size: 9.5pt; }
+  .contact a { color: #111; text-decoration: none; }
+  h2 { font-size: 10.5pt; text-transform: uppercase; letter-spacing: 0.8px; border-bottom: 1px solid #111; padding-bottom: 2px; margin: 8px 0 4px; }
+  .row { display: flex; justify-content: space-between; gap: 12px; }
+  .row > span { white-space: nowrap; }
+  .job { margin-top: 4px; }
+  .job h3 { font-size: 10.3pt; }
+  .sub { font-style: italic; }
+  ul { margin: 3px 0 0 15px; }
+  li { margin-bottom: 1px; }
+  p.skill { margin-bottom: 2px; }
+  a { color: #111; }
+</style>
+</head>
+<body>
+
+<h1>Rajesh Kammaluri</h1>
+<p class="title">Machine Learning Engineer | Generative AI, LLM Agents, Diffusion Models, End-to-End AI Products</p>
+<p class="contact">
+  Bengaluru, India (IST), open to remote |
+  kammalurirajesh@gmail.com |
+  <a href="https://www.linkedin.com/in/rajaiguy/">linkedin.com/in/rajaiguy</a> |
+  <a href="https://github.com/Rajesh1215">github.com/Rajesh1215</a> |
+  <a href="https://rajesh1215.github.io/portfolio/">rajesh1215.github.io/portfolio</a>
+</p>
+
+<h2>Summary</h2>
+<p>Machine Learning Engineer with 3.5+ years of experience building generative AI products end to end: training diffusion and computer vision models, building LLM agents and automation workflows, and deploying production AI with Docker on AWS and GCP. At Ayna I own image and video generation, data pipelines, evaluation and internal agents (promoted from intern to full-time), and I am building my own SaaS, VoxReel, an AI video editor in early access.</p>
+
+<h2>Skills</h2>
+<p class="skill"><b>Machine Learning:</b> PyTorch, Hugging Face Diffusers, Stable Diffusion, diffusion transformers (DiT), LoRA fine-tuning, LLM fine-tuning, computer vision, segmentation, virtual try-on, Transformers, OpenCV, NumPy, ONNX, ComfyUI, Whisper, Weights &amp; Biases</p>
+<p class="skill"><b>LLMs and Agents:</b> AI agents, tool use, MCP, LangGraph, RAG, prompt engineering, evals, human-in-the-loop; Claude, OpenAI and Gemini APIs; vLLM, Ollama</p>
+<p class="skill"><b>Engineering:</b> Python, TypeScript, SQL, REST APIs, Git, Linux, FastAPI, Django, NestJS, Next.js, React, Flutter, Firebase, Playwright, Selenium, PostgreSQL, Redis, Meilisearch, Docker, AWS, GCP, Azure, Modal, GitHub Actions, n8n</p>
+
+<h2>Experience</h2>
+
+<div class="job">
+  <div class="row"><h3>Ayna | Machine Learning Engineer</h3><span>Mar 2024 - Present</span></div>
+  <p class="sub">AI for fashion brands. Full-time from May 2025; ML Engineer Intern Mar 2024 - Apr 2025.</p>
+  <ul>
+    <li>Built production image-generation flows on the Gemini, OpenAI, Anthropic and ModelArk (Seedance) SDKs that turn garment, person, pose and background inputs into catalogue shoots, flat lays and mannequin shots.</li>
+    <li>Built open-source diffusion workflows in PyTorch, Hugging Face and ComfyUI for background and person changes: upscaling, masking, IP-Adapter, relighting models and LoRAs.</li>
+    <li>Built and trained virtual try-on models, including custom masking and segmentation models.</li>
+    <li>Built video generation and composition pipelines that turn product images into short marketing videos.</li>
+    <li>Built data pipelines for scraping, cleaning and feature engineering of product and garment data, and 3D rendering pipelines that generate synthetic training data for garment and try-on models.</li>
+    <li>Built semantic search with Meilisearch and recommendation systems for client product libraries.</li>
+    <li>Built an agentic quality-control system and an AI scoring method for catalogue shoots, plus a review-generation system.</li>
+    <li>Dockerised, hosted and maintained the models in production, and reduced cost and latency through repeated experiments.</li>
+    <li>Built internal B2B workflows that scale product libraries automatically for textile clients, plus internal tools and agents the team runs on.</li>
+  </ul>
+</div>
+
+<div class="job">
+  <div class="row"><h3>KONAM Foundation | Project Lead Developer (Intern)</h3><span>Jul 2023 - Jul 2024</span></div>
+  <p class="sub">Hyderabad, India. Agri-tech projects for farmers; selected for the KONAM Fellowship.</p>
+  <ul>
+    <li>Led development of a RAG chatbot that answers farmers' questions, built with Flutter and Firebase.</li>
+    <li>Built a farmer marketplace app for trading produce, with an Uber-style system for booking farm labour.</li>
+    <li>Built computer vision models for crop disease and paddy leaf colour (LCC) detection; ran field surveys on paddy transplanting machines.</li>
+  </ul>
+</div>
+
+<h2>Projects</h2>
+
+<div class="job">
+  <div class="row"><h3>VoxReel | AI video editing SaaS (early access)</h3><span><a href="https://voxreel.github.io/">voxreel.github.io</a></span></div>
+  <ul>
+    <li>One-click AI video editor: takes, a video or voice notes in, a finished short out. An LLM planner writes the edit as code, a checker validates it and a renderer exports it, cutting noise, fillers and retakes and adding captions and graphics.</li>
+  </ul>
+</div>
+
+<div class="job">
+  <div class="row"><h3>Signal Hub | Personal news agent</h3><span><a href="https://github.com/Rajesh1215/signal-hub">github.com/Rajesh1215/signal-hub</a></span></div>
+  <ul>
+    <li>AI agent that collects 259 sources twice a day with GitHub Actions, labels about 5,500 items a week and filters out 67% as noise or duplicates; results go to a live dashboard on GitHub Pages.</li>
+  </ul>
+</div>
+
+<div class="job">
+  <div class="row"><h3>Automated short-video studio | Code Quantum and Capital Kinetics</h3><span><a href="https://rajesh1215.github.io/portfolio/projects/video-studio/">portfolio/projects/video-studio</a></span></div>
+  <ul>
+    <li>Pipelines that turn a script into a finished short (Gemini image generation and TTS, Whisper word timings, HyperFrames rendering) and a Django auto-publisher that posts to YouTube, Instagram and Facebook on schedule; 160+ videos produced.</li>
+  </ul>
+</div>
+
+<div class="job">
+  <div class="row"><h3>Diffusion models from scratch | UNet vs diffusion transformer</h3><span><a href="https://rajesh1215.github.io/portfolio/projects/diffusion/">portfolio/projects/diffusion</a></span></div>
+  <ul>
+    <li>Wrote a text-conditioned latent diffusion model (DDPM) from scratch in PyTorch and trained two backbones, a UNet and a 50M-parameter DiT, on a colour-and-shape task; compared them with Weights &amp; Biases.</li>
+  </ul>
+</div>
+
+<div class="job">
+  <div class="row"><h3>Plan to Space | 3D home visualisation (paused)</h3><span><a href="https://rajesh1215.github.io/plan-to-space-portfolio/">rajesh1215.github.io/plan-to-space-portfolio</a></span></div>
+  <ul>
+    <li>Turns a floor plan, sketch or image into a furnished 3D house model with renders and a walkthrough video.</li>
+  </ul>
+</div>
+
+<h2>Education</h2>
+<div class="row"><p><b>B.Tech, Computer Science</b> | Rajiv Gandhi University of Knowledge Technologies (RGUKT), RK Valley | CGPA 8.6</p><span>Nov 2021 - May 2025</span></div>
+
+</body>
+</html>
