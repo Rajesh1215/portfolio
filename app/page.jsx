@@ -72,7 +72,7 @@ function Head({ label, children, center = false, action, big = false }) {
 function Hero() {
   const { links } = profile;
   return (
-    <section className="grid items-center gap-10 py-8 lg:grid-cols-[1.1fr_1fr] lg:pt-8 lg:pb-6 xl:grid-cols-[1.5fr_360px_260px] xl:gap-8 2xl:grid-cols-[1.5fr_460px_290px] 2xl:gap-12">
+    <section className="grid items-center gap-10 py-8 lg:grid-cols-[1.25fr_1fr] lg:gap-x-6 lg:gap-y-8 lg:pt-8 lg:pb-6 xl:grid-cols-[1.5fr_360px_260px] xl:gap-8 2xl:grid-cols-[1.5fr_460px_290px] 2xl:gap-12">
       <div className="rise">
         <p className="mb-4 flex items-center gap-2 text-sm font-medium text-muted">
           <span className="live-dot" /> Open to remote roles · Bengaluru, India (IST)
