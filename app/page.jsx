@@ -131,7 +131,7 @@ function Hero() {
       <HeroSummary />
 
       {/* Photo on a soft circle, with a floating stat card */}
-      <div className="rise relative mx-auto aspect-square w-full max-w-[460px]" style={{ "--d": "120ms" }}>
+      <div className="rise relative mx-auto aspect-square w-full max-w-[460px] lg:right-10" style={{ "--d": "120ms" }}>
         <div className="absolute inset-[6%] rounded-full bg-accent-soft" />
         <div className="absolute inset-[6%] rounded-full border border-accent/30" style={{ transform: "translate(14px, 10px)" }} />
         {ready(profile.photo) ? (
