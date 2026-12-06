@@ -218,3 +218,8 @@ body {
     transform: none;
   }
 }
+
+/* Desktop: render at the scale the site looks best at (same as 90% browser zoom). */
+@media (min-width: 1024px) {
+  html { font-size: 90%; }
+}
