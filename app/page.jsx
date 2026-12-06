@@ -72,20 +72,20 @@ function Head({ label, children, center = false, action, big = false }) {
 function Hero() {
   const { links } = profile;
   return (
-    <section className="grid items-center gap-10 py-8 lg:grid-cols-[1.1fr_1fr] lg:pt-8 lg:pb-6 2xl:grid-cols-[1.5fr_460px_290px] 2xl:gap-16 2xl:gap-12">
+    <section className="grid items-center gap-10 py-8 lg:grid-cols-[1.1fr_1fr] lg:pt-8 lg:pb-6 xl:grid-cols-[1.5fr_360px_260px] xl:gap-8 2xl:grid-cols-[1.5fr_460px_290px] 2xl:gap-12">
       <div className="rise">
         <p className="mb-4 flex items-center gap-2 text-sm font-medium text-muted">
           <span className="live-dot" /> Open to remote roles · Bengaluru, India (IST)
         </p>
         <p className="label">Hello, I'm {firstName}</p>
-        <h1 className="display mt-5 text-4xl sm:text-5xl xl:text-6xl">
+        <h1 className="display mt-5 text-4xl sm:text-5xl xl:text-[3.4rem] 2xl:text-6xl">
           I train models.
           <br />
           I build agents.
           <br />
           <span className="italic text-accent">I ship AI products.</span>
         </h1>
-        <p className="mt-6 max-w-lg text-lg leading-relaxed text-muted 2xl:max-w-3xl">
+        <p className="mt-6 max-w-lg text-lg leading-relaxed text-muted xl:max-w-3xl">
           ML engineer who trains models of any kind (LLMs, diffusion, vision, audio), turns them into agents and
           automation workflows, deploys them on AWS, GCP and Azure, and builds the full-stack apps around them.
         </p>
@@ -220,8 +220,8 @@ const personal = [
 
 function HeroSummary() {
   return (
-    <div className="rise lg:order-last lg:col-span-2 2xl:col-span-1 2xl:justify-self-end 2xl:w-full" style={{ "--d": "80ms" }}>
-      <div className="grid gap-8 sm:grid-cols-2 2xl:grid-cols-1">
+    <div className="rise lg:order-last lg:col-span-2 xl:col-span-1 xl:justify-self-end xl:w-full" style={{ "--d": "80ms" }}>
+      <div className="grid gap-8 sm:grid-cols-2 xl:grid-cols-1">
         <div>
           <p className="label mb-3">Experience</p>
           <ul className="space-y-3">
